@@ -1,0 +1,75 @@
+/* Keyframes */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 5px rgba(37, 99, 235, 0.2); }
+    50% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.6); }
+    100% { box-shadow: 0 0 5px rgba(37, 99, 235, 0.2); }
+}
+
+/* Animation Classes */
+.pulse-icon {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.float-el {
+    animation: float 4s infinite ease-in-out;
+}
+
+.glow-btn {
+    transition: all 0.3s ease;
+}
+.glow-btn:hover {
+    animation: glow 1.5s infinite;
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    transition: transform 0.3s ease;
+}
+.stat-card:hover .stat-icon {
+    transform: scale(1.2) rotate(5deg);
+}
+
+/* Page Transitions */
+.section-view {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    transition: opacity 0.5s ease;
+}
+.section-view.active {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+}
+
+/* Background blob animation */
+@keyframes moveBlob1 {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes moveBlob2 {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-30px, 50px) scale(0.9); }
+    66% { transform: translate(20px, -20px) scale(1.1); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+.shape-1 { animation: moveBlob1 15s infinite alternate ease-in-out; }
+.shape-2 { animation: moveBlob2 18s infinite alternate ease-in-out; }
